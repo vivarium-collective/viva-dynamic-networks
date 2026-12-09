@@ -18,7 +18,7 @@
 
   const STORE_KEY = 'viv.chat.v2';
   const DOCS = 'https://github.com/vivarium-collective/vivarium-workbench/blob/main/docs/';
-  const REFRESH_AFTER_MUTATION = ['_loadInvestigations', '_loadInvestigationSets', '_refreshGitStatus', '_vivRefreshDiscoveryViews'];
+  const REFRESH_AFTER_MUTATION = ['_loadInvestigations', '_loadInvestigationSets', '_refreshGitStatus'];
   const PLACEHOLDER_NEW = 'Ask anything, @ to include context about studies or composites';
   const PLACEHOLDER = 'Type your message...';
 
@@ -52,7 +52,6 @@
   const mainEl = layout && layout.querySelector('.viv-main');
   const codeRail = document.getElementById('viv-code-rail');
   let dock = C.validDock(lsGet('viv.ai.dock', 'right')) ? lsGet('viv.ai.dock', 'right') : 'right';
-  var ctl = null;   // shared VivPanelDock controller (slim titlebar + drag/dock/insert/swap)
 
   function lsGet(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (x) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (x) { /* private mode */ } }
@@ -286,10 +285,10 @@
     const target = fresh ? el.newHost : el.foot;
     if (el.composer.parentNode !== target) target.appendChild(el.composer);
     el.newCopy.innerHTML = status && !ready
-      ? '<p>' + e(status.error || (status.available ? 'No AI provider configured or Chat model not selected' :
+      ? '<h3>Chat with AI</h3><p>' + e(status.error || (status.available ? 'No AI provider configured or Chat model not selected' :
           (status.reason || "The chat needs the optional extra: pip install 'vivarium-workbench[chat]'"))) + '</p>' +
         (status.available ? '<button class="vp-callout" data-act="settings">Edit AI settings</button>' : '')
-      : '';
+      : '<h3>Chat with AI</h3>';
     el.composer.hidden = !!(fresh && status && !ready);
     el.callout.hidden = !fresh;
     // composer controls
@@ -864,12 +863,16 @@
   }
 
   // ── Panel: open/close, resize, settings sheet ─────────────────────────────
-  // Dock mechanics live in the shared VivPanelDock controller now; this is a thin
-  // wrapper so chat's many setOpen() call sites keep working. Content side-effects
-  // (status refresh, focus, closePop, rail-tab highlight) ride on ctl's onOpen/onClose.
   function setOpen(open) {
-    if (!ctl) { panel.hidden = !open; return; }
-    if (open) ctl.open(); else ctl.close();
+    panel.hidden = !open;
+    document.body.classList.toggle('viv-ai-open', open);
+    el.toggle.classList.toggle('viv-ai-on', open);
+    el.toggle.setAttribute('aria-pressed', open ? 'true' : 'false');
+    lsSet('viv.ai.open', open ? '1' : '0');
+    syncDockVars();
+    if (open) {
+      refreshStatus().then(function () { if (el.card.hidden) { el.input.focus(); scrollDown(true); } });
+    } else closePop();
   }
   function openSettings() {
     closePop();
@@ -1168,29 +1171,14 @@
       }
     }, true);
 
-    el.toggle.addEventListener('click', function (ev) { ev.preventDefault(); if (ctl && ctl.didDrag && ctl.didDrag()) return; setOpen(panel.hidden); });
-    el.toggle.title = 'Chat — click to toggle';
+    el.toggle.addEventListener('click', function (ev) { ev.preventDefault(); if (justDragged) return; setOpen(panel.hidden); });
+    el.toggle.title = 'Chat — click to toggle, drag to dock left, right or bottom';
     document.getElementById('viv-ai-back').addEventListener('click', closeSettings);
     window.addEventListener('viv:ai-changed', function () { refreshStatus(); });
-    // Dock via the shared engine: slim iTerm-style title bar (× + ↗ + drag to
-    // dock / insert / swap, incl. reordering with the code rail on the same side),
-    // shared resize + footprint vars (--viv-ai-*). Replaces chat's own dock engine.
-    ctl = window.VivPanelDock.make({
-      panel: panel, layout: layout, mainEl: mainEl, key: 'ai', label: 'Chat',
-      launcher: el.toggle, docks: ['left', 'right', 'bottom'],
-      resizeHandle: 'viv-ai-resize', ghostIcon: ICON.bot,
-      popout: function () { if (window.VivPanelDock) window.VivPanelDock.popout('chat'); if (ctl) ctl.close(); },
-      defaultDock: 'right', defaultSize: { side: 440, bottom: 320 },
-      layoutEvent: 'viv:ai-layout',
-      onOpen: function () {
-        el.toggle.classList.add('viv-ai-on'); el.toggle.setAttribute('aria-pressed', 'true');
-        refreshStatus().then(function () { if (el.card.hidden) { el.input.focus(); scrollDown(true); } });
-      },
-      onClose: function () {
-        el.toggle.classList.remove('viv-ai-on'); el.toggle.setAttribute('aria-pressed', 'false');
-        closePop();
-      },
-    });
+    initResize();
+    initChipDrag();
+    if (window.ResizeObserver) { const ro = new ResizeObserver(syncDockVars); ro.observe(panel); if (codeRail) ro.observe(codeRail); }
+    window.addEventListener('resize', function () { applySize(); syncDockVars(); });
   }
 
   build();
@@ -1198,24 +1186,7 @@
     // A corrupted stored transcript must not take the panel down.
     store = C.newStore(); state = C.restore(store.chats[store.active].snap); save(); renderAll();
   }
-  // Initial placement + restore of the open/closed state are handled by
-  // VivPanelDock.make() (built in build()); no separate dockTo/open needed.
-  window._openAiPanel = function () { if (ctl) ctl.open(); };
-  // Seed the composer with a prompt from another panel (e.g. the Discovery cycle's
-  // "AI steer"): opens the chat and drops the text in, ready for the user to review
-  // and send. Does NOT auto-send — a human stays in the loop for the decision.
-  window._aiSeedPrompt = function (text) {
-    try {
-      if (ctl) ctl.open();
-      var apply = function () {
-        if (!el || !el.input) return false;
-        el.input.value = String(text == null ? '' : text);
-        try { autosize(el.input); } catch (e) { /* ignore */ }
-        el.input.focus();
-        try { el.input.setSelectionRange(el.input.value.length, el.input.value.length); } catch (e) { /* ignore */ }
-        return true;
-      };
-      if (!apply()) window.setTimeout(apply, 200);
-    } catch (e) { /* ignore */ }
-  };
+  dockTo(dock, false);
+  window._openAiPanel = function () { setOpen(true); };
+  if (lsGet('viv.ai.open', '0') === '1') setOpen(true);
 })();

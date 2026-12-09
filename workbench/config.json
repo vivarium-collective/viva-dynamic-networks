@@ -1,6 +1,7 @@
 {
   "mode": "snapshot",
+  "smsApiBase": "",
   "repo": "https://github.com/vivarium-collective/viva-dynamic-networks",
-  "commit": "0a458b5a0661fdcbf51d05eccecf78ffa2b0e959",
+  "commit": "cc65778a8fe751e6dcb51eadf1996f6b3cd64280",
   "generated_from_ref": "main"
 }
