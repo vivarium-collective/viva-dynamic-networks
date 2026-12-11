@@ -1,0 +1,67 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": 2,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "pins: 0/0; acceptance: 0/0; unclassified: 2",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 2
+  },
+  "n_fail": 0,
+  "n_pass": 0,
+  "n_total": 2,
+  "overall": "drift",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "expected \u2248 88 (\u00b10)",
+      "band_basis": "",
+      "cites": [
+        "gross2008adaptive"
+      ],
+      "detail": "",
+      "en": "Edge count is conserved (rewiring, not growth).",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "ad-edge-count-conserved",
+      "result": "PENDING",
+      "severity": null,
+      "units": "edges",
+      "verdict": null
+    },
+    {
+      "band": "expected \u2248 44 (\u00b10)",
+      "band_basis": "",
+      "cites": [
+        "gross2008adaptive"
+      ],
+      "detail": "",
+      "en": "Node count is conserved.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "ad-node-count-conserved",
+      "result": "PENDING",
+      "severity": null,
+      "units": "nodes",
+      "verdict": null
+    }
+  ]
+}

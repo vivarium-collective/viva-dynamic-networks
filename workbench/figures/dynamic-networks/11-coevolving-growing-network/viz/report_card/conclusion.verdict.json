@@ -1,0 +1,19 @@
+{
+  "insight": "Continuous SBML dynamics run correctly on a network being built node-by-node by a PBG reaction: the system stays bounded and oscillating, and most newcomers entrain through the dense local coupling \u2014 but synchronisability is topology-dependent, with weakly-attached (low-degree) nodes lagging the synchronised core.",
+  "overall": "drift",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "UNKNOWN:blocked"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "PARTIAL"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PASS"
+    }
+  }
+}

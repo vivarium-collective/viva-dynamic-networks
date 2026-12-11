@@ -1,0 +1,19 @@
+{
+  "insight": "With diffusion off, the per-node oscillators remain independent and out of phase \u2014 the control that isolates coupling as the cause of synchronisation in study 09.",
+  "overall": "drift",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "UNKNOWN:blocked"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "PARTIAL"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PASS"
+    }
+  }
+}

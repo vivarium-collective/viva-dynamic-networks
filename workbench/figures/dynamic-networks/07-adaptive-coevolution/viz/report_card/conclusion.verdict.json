@@ -1,0 +1,19 @@
+{
+  "insight": "Coevolving opinions and rewiring self-organise the network into like-minded clusters \u2014 topology and state adapt to each other.",
+  "overall": "drift",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "UNKNOWN:blocked"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "PARTIAL"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PASS"
+    }
+  }
+}

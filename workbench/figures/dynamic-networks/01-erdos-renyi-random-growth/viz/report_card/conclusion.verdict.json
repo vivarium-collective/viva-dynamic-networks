@@ -1,0 +1,19 @@
+{
+  "insight": "Random growth produces a homogeneous, hub-free network (Poisson-like degrees) \u2014 the null baseline the structured rules are read against.",
+  "overall": "drift",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "UNKNOWN:blocked"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "PARTIAL"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PASS"
+    }
+  }
+}

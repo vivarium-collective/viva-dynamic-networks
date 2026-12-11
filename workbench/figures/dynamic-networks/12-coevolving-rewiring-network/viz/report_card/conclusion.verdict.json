@@ -1,0 +1,19 @@
+{
+  "insight": "Coupled SBML oscillators synchronise and stay synchronised even as the coupling edges are continuously rewired \u2014 reaction\u2013diffusion is robust to an evolving (but well-connected) topology.",
+  "overall": "drift",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "UNKNOWN:blocked"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "PARTIAL"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PASS"
+    }
+  }
+}

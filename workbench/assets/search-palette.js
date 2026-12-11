@@ -15,7 +15,7 @@
 (function () {
   "use strict";
 
-  var GROUP_ORDER = ["Studies", "Investigations", "Catalog", "Registry", "Runs", "Resources", "Analysis"];
+  var GROUP_ORDER = ["Studies", "Investigations", "Catalog", "Registry", "Runs", "Resources", "Explore"];
   var PER_GROUP = 6; // cap rows shown per group (with a "+N more" note)
 
   var overlay, input, resultsEl, loadingEl;
@@ -171,18 +171,6 @@
         title: title, sub: [authors, x.year].filter(Boolean).join(" · ") || x.key || "",
         hay: hayOf([title, authors, x.year, x.key, x.id, x.journal]),
         open: function () { goPage("resources"); }
-      });
-    });
-
-    // Analysis — viewers/tools
-    collectList(_extra.analysis, ["viewers", "tools", "analysis", "items"]).forEach(function (x) {
-      var title = x.title || x.name || x.id;
-      if (!title) return;
-      out.push({
-        group: "Analysis", tag: "Analysis",
-        title: title, sub: x.description || x.summary || "",
-        hay: hayOf([title, x.description, x.summary, x.id]),
-        open: function () { goPage("visualizations"); }
       });
     });
 
