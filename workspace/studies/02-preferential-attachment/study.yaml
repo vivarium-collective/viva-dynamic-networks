@@ -8,25 +8,19 @@ phase: Decide
 question: 'Does degree-proportional attachment produce scale-free hubs?
 
   '
-hypothesis: 'Linking new nodes preferentially to high-degree nodes yields a power-law degree distribution
-  with a few dominant hubs.
+hypothesis: 'Linking new nodes preferentially to high-degree nodes yields a power-law degree distribution with a few dominant hubs.
 
   '
-objective: 'Run the preferential_attachment reaction and show how it reconfigures the network, measuring
-  its signature structural observables.
+objective: 'Run the preferential_attachment reaction and show how it reconfigures the network, measuring its signature structural observables.
 
   '
-description: 'Degree-proportional attachment produces scale-free hubs with a power-law degree tail — unlike
-  random growth.
+description: 'Degree-proportional attachment produces scale-free hubs with a power-law degree tail — unlike random growth.
 
 
-  The network is stored as process-bigraph node/edge maps and reconfigured each step by the `preferential_attachment`
-  reaction (emitting _add/_remove structural sentinels). The animation and GIF in viz/ show the evolution;
-  scalar metrics are emitted for the behavior tests.
+  The network is stored as process-bigraph node/edge maps and reconfigured each step by the `preferential_attachment` reaction (emitting _add/_remove structural sentinels). The animation and GIF in viz/ show the evolution; scalar metrics are emitted for the behavior tests.
 
   '
-claim: Degree-proportional attachment produces scale-free hubs with a power-law degree tail — unlike random
-  growth.
+claim: Degree-proportional attachment produces scale-free hubs with a power-law degree tail — unlike random growth.
 confidence: Accepted
 parent_studies:
 - study: 01-erdos-renyi-random-growth
@@ -61,10 +55,8 @@ expected_behavior:
   rationale: '''Rich get richer'' concentrates edges on early, high-degree nodes.'
 - name: ba-heavy-tail
   observable: powerlaw_exponent
-  condition: the degree distribution is heavy-tailed (finite, non-Poisson), approaching the scale-free
-    regime
-  rationale: The BA model has an asymptotic exponent γ=3; at N≈60 the finite-size MLE is biased low, but
-    the tail is clearly heavier than Erdős–Rényi.
+  condition: the degree distribution is heavy-tailed (finite, non-Poisson), approaching the scale-free regime
+  rationale: The BA model has an asymptotic exponent γ=3; at N≈60 the finite-size MLE is biased low, but the tail is clearly heavier than Erdős–Rényi.
 behavior_tests:
 - name: ba-hub-emerges
   classification: quantitative
@@ -101,25 +93,68 @@ bibliography:
   - albert2002statistical
 findings:
 - name: preferential_attachment-signature
-  summary: Degree-proportional attachment produces scale-free hubs with a power-law degree tail — unlike
-    random growth.
-  detail: A clear hub emerges and the degree distribution is heavy-tailed, in contrast to the Erdős–Rényi
-    baseline — the signature of preferential attachment. At N≈60 the maximum-likelihood exponent (γ≈1.5)
-    is biased below the asymptotic BA value of 3, a known finite-size effect; the robust, scale-independent
-    signal is that the maximum degree is several times the mean (vs the narrow Erdős–Rényi spread).
+  summary: Degree-proportional attachment produces scale-free hubs with a power-law degree tail — unlike random growth.
+  detail: A clear hub emerges and the degree distribution is heavy-tailed, in contrast to the Erdős–Rényi baseline — the signature of preferential attachment. At N≈60 the maximum-likelihood exponent (γ≈1.5) is biased below the asymptotic BA value of 3, a known finite-size effect; the robust, scale-independent signal is that the maximum degree is several times the mean (vs the narrow Erdős–Rényi spread).
 report:
-  verdict: Degree-proportional attachment produces scale-free hubs with a power-law degree tail — unlike
-    random growth.
+  verdict: Degree-proportional attachment produces scale-free hubs with a power-law degree tail — unlike random growth.
   verdict_status: passed
-  verdict_detail: A clear hub emerges and the degree distribution is heavy-tailed, in contrast to the
-    Erdős–Rényi baseline — the signature of preferential attachment. At N≈60 the maximum-likelihood exponent
-    (γ≈1.5) is biased below the asymptotic BA value of 3, a known finite-size effect; the robust, scale-independent
-    signal is that the maximum degree is several times the mean (vs the narrow Erdős–Rényi spread).
+  verdict_detail: A clear hub emerges and the degree distribution is heavy-tailed, in contrast to the Erdős–Rényi baseline — the signature of preferential attachment. At N≈60 the maximum-likelihood exponent (γ≈1.5) is biased below the asymptotic BA value of 3, a known finite-size effect; the robust, scale-independent signal is that the maximum degree is several times the mean (vs the narrow Erdős–Rényi spread).
 followup_proposals:
 - id: nonlinear-pa-aging
   title: Nonlinear preferential attachment & aging kernels
   status: proposed
-  motivation: This study used the linear BA kernel Π∝k; nonlinear (Π∝k^α) and node-aging kernels change
-    whether a single hub dominates.
-  hypothesized_mechanism: Add an attachment exponent α and an age-decay factor to the preferential_attachment
-    reaction; sweep α to cross the super/sub-linear sync transition.
+  motivation: This study used the linear BA kernel Π∝k; nonlinear (Π∝k^α) and node-aging kernels change whether a single hub dominates.
+  hypothesized_mechanism: Add an attachment exponent α and an age-decay factor to the preferential_attachment reaction; sweep α to cross the super/sub-linear sync transition.
+runs:
+- name: viva_dynamic_networks.composites.family_a.preferential_attachment__1796963529__cdb3b7
+  status: completed
+  timestamp: 1796963530.389248
+  emitter:
+    kind: unknown
+  env_id: fa5bac74fd0d1086
+  params: '{"m": 2.0, "max_nodes": 60.0, "seed": 7.0}'
+  computed_outcomes:
+    ba-hub-emerges:
+      evaluated_by: agent
+      reason: "non-run-data kind: 'flat'"
+      reconcile: no_authored
+    ba-connected:
+      evaluated_by: agent
+      reason: "non-run-data kind: 'flat'"
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2026-12-11T04:32:10.488587+00:00'
+      inputs_hash: 30825988edb6b223
+      store: resolved
+  provenance:
+    params:
+      m:
+        value: 2.0
+        source: override
+      max_nodes:
+        value: 60.0
+        source: override
+      seed:
+        value: 7.0
+        source: override
+    params_captured_at: '2026-12-10'
+    params_source: dashboard-runner
+simulation_set:
+- name: baseline-baseline
+  kind: single
+  base_model: viva_dynamic_networks.composites.family_a.preferential_attachment
+  is_baseline: true
+  status: ran
+  params:
+    m: 2.0
+    max_nodes: 60.0
+    seed: 7.0
+pipeline_gate:
+  gate_evaluator:
+    result: blocked
+    blocked_by:
+    - ba-hub-emerges
+    - ba-connected
+    evaluated_by: code
+    diverges_from_authored: false

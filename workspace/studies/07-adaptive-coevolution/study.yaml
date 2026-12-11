@@ -8,26 +8,19 @@ phase: Decide
 question: 'When topology and node state co-adapt, does the network organise into like-minded communities?
 
   '
-hypothesis: 'Letting nodes rewire away from differing neighbours and toward similar ones (while opinions
-  also spread) raises assortativity and segregates the two opinions — the coevolution bridge between Family
-  A and dynamics-on-networks.
+hypothesis: 'Letting nodes rewire away from differing neighbours and toward similar ones (while opinions also spread) raises assortativity and segregates the two opinions — the coevolution bridge between Family A and dynamics-on-networks.
 
   '
-objective: 'Run the adaptive_rewire reaction and show how it reconfigures the network, measuring its signature
-  structural observables.
+objective: 'Run the adaptive_rewire reaction and show how it reconfigures the network, measuring its signature structural observables.
 
   '
-description: 'Coevolving opinions and rewiring self-organise the network into like-minded clusters — topology
-  and state adapt to each other.
+description: 'Coevolving opinions and rewiring self-organise the network into like-minded clusters — topology and state adapt to each other.
 
 
-  The network is stored as process-bigraph node/edge maps and reconfigured each step by the `adaptive_rewire`
-  reaction (emitting _add/_remove structural sentinels). The animation and GIF in viz/ show the evolution;
-  scalar metrics are emitted for the behavior tests.
+  The network is stored as process-bigraph node/edge maps and reconfigured each step by the `adaptive_rewire` reaction (emitting _add/_remove structural sentinels). The animation and GIF in viz/ show the evolution; scalar metrics are emitted for the behavior tests.
 
   '
-claim: Coevolving opinions and rewiring self-organise the network into like-minded clusters — topology
-  and state adapt to each other.
+claim: Coevolving opinions and rewiring self-organise the network into like-minded clusters — topology and state adapt to each other.
 confidence: Accepted
 parent_studies:
 - study: 01-erdos-renyi-random-growth
@@ -101,25 +94,73 @@ bibliography:
   - gross2008adaptive
 findings:
 - name: adaptive_rewire-signature
-  summary: Coevolving opinions and rewiring self-organise the network into like-minded clusters — topology
-    and state adapt to each other.
-  detail: Node and edge counts stay fixed while the blue/orange opinions segregate into like-minded neighbourhoods
-    — the coevolutionary self-organisation Gross & Blasius review, and the natural bridge to dynamics-on-networks
-    (Family B).
+  summary: Coevolving opinions and rewiring self-organise the network into like-minded clusters — topology and state adapt to each other.
+  detail: Node and edge counts stay fixed while the blue/orange opinions segregate into like-minded neighbourhoods — the coevolutionary self-organisation Gross & Blasius review, and the natural bridge to dynamics-on-networks (Family B).
 report:
-  verdict: Coevolving opinions and rewiring self-organise the network into like-minded clusters — topology
-    and state adapt to each other.
+  verdict: Coevolving opinions and rewiring self-organise the network into like-minded clusters — topology and state adapt to each other.
   verdict_status: passed
-  verdict_detail: Node and edge counts stay fixed while the blue/orange opinions segregate into like-minded
-    neighbourhoods — the coevolutionary self-organisation Gross & Blasius review, and the natural bridge
-    to dynamics-on-networks (Family B).
+  verdict_detail: Node and edge counts stay fixed while the blue/orange opinions segregate into like-minded neighbourhoods — the coevolutionary self-organisation Gross & Blasius review, and the natural bridge to dynamics-on-networks (Family B).
 followup_proposals:
 - id: sbml-on-adaptive
   title: SBML reactors on a state-driven adaptive network
   status: accepted
   seeded_study: 15-sbml-adaptive-coevolution
-  motivation: Here the rewiring is driven by a DISCRETE opinion; Family C rewired by a fixed rule. The
-    richer case lets a CONTINUOUS node state (an SBML readout) drive the rewiring — closing the state→topology
-    feedback.
-  hypothesized_mechanism: Rewire edges based on a per-node SBML observable (e.g. oscillator phase or a
-    protein level), so topology self-organises around the continuous dynamics.
+  motivation: Here the rewiring is driven by a DISCRETE opinion; Family C rewired by a fixed rule. The richer case lets a CONTINUOUS node state (an SBML readout) drive the rewiring — closing the state→topology feedback.
+  hypothesized_mechanism: Rewire edges based on a per-node SBML observable (e.g. oscillator phase or a protein level), so topology self-organises around the continuous dynamics.
+runs:
+- name: viva_dynamic_networks.composites.family_a.adaptive_rewire__1796963535__dd7c00
+  status: completed
+  timestamp: 1796963536.9730701
+  emitter:
+    kind: unknown
+  env_id: fa5bac74fd0d1086
+  params: '{"w": 0.65, "n": 44.0, "k": 4.0, "seed": 7.0}'
+  computed_outcomes:
+    ad-edge-count-conserved:
+      evaluated_by: agent
+      reason: "non-run-data kind: 'flat'"
+      reconcile: no_authored
+    ad-node-count-conserved:
+      evaluated_by: agent
+      reason: "non-run-data kind: 'flat'"
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2026-12-11T04:32:17.077210+00:00'
+      inputs_hash: 0fb5ccc119aaf8b6
+      store: resolved
+  provenance:
+    params:
+      k:
+        value: 4.0
+        source: override
+      n:
+        value: 44.0
+        source: override
+      seed:
+        value: 7.0
+        source: override
+      w:
+        value: 0.65
+        source: override
+    params_captured_at: '2026-12-10'
+    params_source: dashboard-runner
+simulation_set:
+- name: baseline-baseline
+  kind: single
+  base_model: viva_dynamic_networks.composites.family_a.adaptive_rewire
+  is_baseline: true
+  status: ran
+  params:
+    w: 0.65
+    n: 44.0
+    k: 4.0
+    seed: 7.0
+pipeline_gate:
+  gate_evaluator:
+    result: blocked
+    blocked_by:
+    - ad-edge-count-conserved
+    - ad-node-count-conserved
+    evaluated_by: code
+    diverges_from_authored: false

@@ -8,25 +8,19 @@ phase: Decide
 question: 'What does an activity-driven contact sequence look like, where edges last only one time window?
 
   '
-hypothesis: 'With edges reset every step and nodes firing in proportion to their activity, each instantaneous
-  graph is sparse and blinking, while the time-integrated degree follows the activity distribution.
+hypothesis: 'With edges reset every step and nodes firing in proportion to their activity, each instantaneous graph is sparse and blinking, while the time-integrated degree follows the activity distribution.
 
   '
-objective: 'Run the activity_driven reaction and show how it reconfigures the network, measuring its signature
-  structural observables.
+objective: 'Run the activity_driven reaction and show how it reconfigures the network, measuring its signature structural observables.
 
   '
-description: 'Activity-driven firing produces a sparse, blinking temporal network — each snapshot is instantaneous,
-  unlike the accreting Family-A graphs.
+description: 'Activity-driven firing produces a sparse, blinking temporal network — each snapshot is instantaneous, unlike the accreting Family-A graphs.
 
 
-  The network is stored as process-bigraph node/edge maps and reconfigured each step by the `activity_driven`
-  reaction (emitting _add/_remove structural sentinels). The animation and GIF in viz/ show the evolution;
-  scalar metrics are emitted for the behavior tests.
+  The network is stored as process-bigraph node/edge maps and reconfigured each step by the `activity_driven` reaction (emitting _add/_remove structural sentinels). The animation and GIF in viz/ show the evolution; scalar metrics are emitted for the behavior tests.
 
   '
-claim: Activity-driven firing produces a sparse, blinking temporal network — each snapshot is instantaneous,
-  unlike the accreting Family-A graphs.
+claim: Activity-driven firing produces a sparse, blinking temporal network — each snapshot is instantaneous, unlike the accreting Family-A graphs.
 confidence: Accepted
 parent_studies:
 - study: 01-erdos-renyi-random-growth
@@ -100,21 +94,68 @@ bibliography:
   - holme2012temporal
 findings:
 - name: activity_driven-signature
-  summary: Activity-driven firing produces a sparse, blinking temporal network — each snapshot is instantaneous,
-    unlike the accreting Family-A graphs.
-  detail: Each snapshot is a sparse, blinking contact graph rather than an accreting structure — the temporal-network
-    view that complements the growth and rewire families.
+  summary: Activity-driven firing produces a sparse, blinking temporal network — each snapshot is instantaneous, unlike the accreting Family-A graphs.
+  detail: Each snapshot is a sparse, blinking contact graph rather than an accreting structure — the temporal-network view that complements the growth and rewire families.
 report:
-  verdict: Activity-driven firing produces a sparse, blinking temporal network — each snapshot is instantaneous,
-    unlike the accreting Family-A graphs.
+  verdict: Activity-driven firing produces a sparse, blinking temporal network — each snapshot is instantaneous, unlike the accreting Family-A graphs.
   verdict_status: passed
-  verdict_detail: Each snapshot is a sparse, blinking contact graph rather than an accreting structure
-    — the temporal-network view that complements the growth and rewire families.
+  verdict_detail: Each snapshot is a sparse, blinking contact graph rather than an accreting structure — the temporal-network view that complements the growth and rewire families.
 followup_proposals:
 - id: transport-on-temporal
   title: Reaction–diffusion on a temporal (blinking) network
   status: proposed
-  motivation: Transport in Families B/C assumes persistent edges; activity-driven edges exist only for
-    one window, so coupling should be intermittent.
-  hypothesized_mechanism: Apply inter-node transport only across the edges present in the current activity-driven
-    snapshot — intermittent, contact-gated diffusion.
+  motivation: Transport in Families B/C assumes persistent edges; activity-driven edges exist only for one window, so coupling should be intermittent.
+  hypothesized_mechanism: Apply inter-node transport only across the edges present in the current activity-driven snapshot — intermittent, contact-gated diffusion.
+runs:
+- name: viva_dynamic_networks.composites.family_a.activity_driven__1796963537__d4c384
+  status: completed
+  timestamp: 1796963538.287209
+  emitter:
+    kind: unknown
+  env_id: fa5bac74fd0d1086
+  params: '{"m": 1.0, "n": 44.0, "seed": 7.0}'
+  computed_outcomes:
+    adn-node-count-conserved:
+      evaluated_by: agent
+      reason: "non-run-data kind: 'flat'"
+      reconcile: no_authored
+    adn-sparse-snapshot:
+      evaluated_by: agent
+      reason: "non-run-data kind: 'flat'"
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2026-12-11T04:32:18.387362+00:00'
+      inputs_hash: 4e587881f69ef637
+      store: resolved
+  provenance:
+    params:
+      m:
+        value: 1.0
+        source: override
+      n:
+        value: 44.0
+        source: override
+      seed:
+        value: 7.0
+        source: override
+    params_captured_at: '2026-12-10'
+    params_source: dashboard-runner
+simulation_set:
+- name: baseline-baseline
+  kind: single
+  base_model: viva_dynamic_networks.composites.family_a.activity_driven
+  is_baseline: true
+  status: ran
+  params:
+    m: 1.0
+    n: 44.0
+    seed: 7.0
+pipeline_gate:
+  gate_evaluator:
+    result: blocked
+    blocked_by:
+    - adn-node-count-conserved
+    - adn-sparse-snapshot
+    evaluated_by: code
+    diverges_from_authored: false

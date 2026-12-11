@@ -8,25 +8,19 @@ phase: Decide
 question: 'Does recursive forest-fire burning densify the network over time?
 
   '
-hypothesis: 'Because each arrival can ignite many links, the edge count grows super-linearly in the node
-  count — the network densifies and its mean degree rises.
+hypothesis: 'Because each arrival can ignite many links, the edge count grows super-linearly in the node count — the network densifies and its mean degree rises.
 
   '
-objective: 'Run the forest_fire reaction and show how it reconfigures the network, measuring its signature
-  structural observables.
+objective: 'Run the forest_fire reaction and show how it reconfigures the network, measuring its signature structural observables.
 
   '
-description: 'Forest-fire growth densifies the network: mean degree rises as the graph grows, reproducing
-  the densification law.
+description: 'Forest-fire growth densifies the network: mean degree rises as the graph grows, reproducing the densification law.
 
 
-  The network is stored as process-bigraph node/edge maps and reconfigured each step by the `forest_fire`
-  reaction (emitting _add/_remove structural sentinels). The animation and GIF in viz/ show the evolution;
-  scalar metrics are emitted for the behavior tests.
+  The network is stored as process-bigraph node/edge maps and reconfigured each step by the `forest_fire` reaction (emitting _add/_remove structural sentinels). The animation and GIF in viz/ show the evolution; scalar metrics are emitted for the behavior tests.
 
   '
-claim: 'Forest-fire growth densifies the network: mean degree rises as the graph grows, reproducing the
-  densification law.'
+claim: 'Forest-fire growth densifies the network: mean degree rises as the graph grows, reproducing the densification law.'
 confidence: Accepted
 parent_studies:
 - study: 01-erdos-renyi-random-growth
@@ -98,13 +92,66 @@ bibliography:
   - leskovec2007graph
 findings:
 - name: forest_fire-signature
-  summary: 'Forest-fire growth densifies the network: mean degree rises as the graph grows, reproducing
-    the densification law.'
-  detail: Mean degree climbs as the graph grows — the densification signature Leskovec et al. identified,
-    which random and BA growth (fixed edges-per-node) do not show.
+  summary: 'Forest-fire growth densifies the network: mean degree rises as the graph grows, reproducing the densification law.'
+  detail: Mean degree climbs as the graph grows — the densification signature Leskovec et al. identified, which random and BA growth (fixed edges-per-node) do not show.
 report:
-  verdict: 'Forest-fire growth densifies the network: mean degree rises as the graph grows, reproducing
-    the densification law.'
+  verdict: 'Forest-fire growth densifies the network: mean degree rises as the graph grows, reproducing the densification law.'
   verdict_status: passed
-  verdict_detail: Mean degree climbs as the graph grows — the densification signature Leskovec et al.
-    identified, which random and BA growth (fixed edges-per-node) do not show.
+  verdict_detail: Mean degree climbs as the graph grows — the densification signature Leskovec et al. identified, which random and BA growth (fixed edges-per-node) do not show.
+runs:
+- name: viva_dynamic_networks.composites.family_a.forest_fire__1796963534__2fc565
+  status: completed
+  timestamp: 1796963535.644429
+  emitter:
+    kind: unknown
+  env_id: fa5bac74fd0d1086
+  params: '{"p_forward": 0.4, "max_nodes": 60.0, "max_links": 12.0, "seed": 7.0}'
+  computed_outcomes:
+    ff-densification:
+      evaluated_by: agent
+      reason: "non-run-data kind: 'flat'"
+      reconcile: no_authored
+    ff-connected:
+      evaluated_by: agent
+      reason: "non-run-data kind: 'flat'"
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2026-12-11T04:32:15.740116+00:00'
+      inputs_hash: 7897a8a311eac452
+      store: resolved
+  provenance:
+    params:
+      max_links:
+        value: 12.0
+        source: override
+      max_nodes:
+        value: 60.0
+        source: override
+      p_forward:
+        value: 0.4
+        source: override
+      seed:
+        value: 7.0
+        source: override
+    params_captured_at: '2026-12-10'
+    params_source: dashboard-runner
+simulation_set:
+- name: baseline-baseline
+  kind: single
+  base_model: viva_dynamic_networks.composites.family_a.forest_fire
+  is_baseline: true
+  status: ran
+  params:
+    p_forward: 0.4
+    max_nodes: 60.0
+    max_links: 12.0
+    seed: 7.0
+pipeline_gate:
+  gate_evaluator:
+    result: blocked
+    blocked_by:
+    - ff-densification
+    - ff-connected
+    evaluated_by: code
+    diverges_from_authored: false

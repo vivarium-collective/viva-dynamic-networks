@@ -5,29 +5,22 @@ created: '2026-10-22'
 status: completed
 investigation: dynamic-networks
 phase: Decide
-question: 'Do the coupled oscillators stay synchronised when the very edges that couple them are continuously
-  rewired?
+question: 'Do the coupled oscillators stay synchronised when the very edges that couple them are continuously rewired?
 
   '
-hypothesis: 'With the topology continuously small-world-rewired under the running reactors (node and edge
-  counts conserved), the coupling remains strong enough to reach and hold synchrony.
+hypothesis: 'With the topology continuously small-world-rewired under the running reactors (node and edge counts conserved), the coupling remains strong enough to reach and hold synchrony.
 
   '
-objective: 'Run the rewiring_repressilator_network composite — SBML reactors + transport on a topology
-  that a PBG reaction reconfigures during the run — and measure synchrony.
+objective: 'Run the rewiring_repressilator_network composite — SBML reactors + transport on a topology that a PBG reaction reconfigures during the run — and measure synchrony.
 
   '
-description: 'Coupled SBML oscillators synchronise and stay synchronised even as the coupling edges are
-  continuously rewired — reaction–diffusion is robust to an evolving (but well-connected) topology.
+description: 'Coupled SBML oscillators synchronise and stay synchronised even as the coupling edges are continuously rewired — reaction–diffusion is robust to an evolving (but well-connected) topology.
 
 
-  This is a Family-C (co-evolution) study: a Family-A reaction reconfigures the graph WHILE the Family-B
-  SBML reactors + inter-node transport run on it. See viz/ for the concentration-on-network animation
-  and the per-node time series.
+  This is a Family-C (co-evolution) study: a Family-A reaction reconfigures the graph WHILE the Family-B SBML reactors + inter-node transport run on it. See viz/ for the concentration-on-network animation and the per-node time series.
 
   '
-claim: Coupled SBML oscillators synchronise and stay synchronised even as the coupling edges are continuously
-  rewired — reaction–diffusion is robust to an evolving (but well-connected) topology.
+claim: Coupled SBML oscillators synchronise and stay synchronised even as the coupling edges are continuously rewired — reaction–diffusion is robust to an evolving (but well-connected) topology.
 confidence: Accepted
 parent_studies:
 - study: 11-coevolving-growing-network
@@ -91,25 +84,67 @@ bibliography:
   - elowitz2000repressilator
 findings:
 - name: rewiring_repressilator_network-result
-  summary: Coupled SBML oscillators synchronise and stay synchronised even as the coupling edges are continuously
-    rewired — reaction–diffusion is robust to an evolving (but well-connected) topology.
-  detail: 'The same 12 reactors on a ring whose edges are continuously small-world-rewired while the oscillators
-    run (node and edge counts conserved, only the wiring changes). Because rewiring preserves connectivity
-    and degree, the coupling stays effective: the oscillators reach and hold synchrony (across-node spread
-    → 0) despite the topology never standing still — the companion to the growing-network study.'
+  summary: Coupled SBML oscillators synchronise and stay synchronised even as the coupling edges are continuously rewired — reaction–diffusion is robust to an evolving (but well-connected) topology.
+  detail: 'The same 12 reactors on a ring whose edges are continuously small-world-rewired while the oscillators run (node and edge counts conserved, only the wiring changes). Because rewiring preserves connectivity and degree, the coupling stays effective: the oscillators reach and hold synchrony (across-node spread → 0) despite the topology never standing still — the companion to the growing-network study.'
 report:
-  verdict: Coupled SBML oscillators synchronise and stay synchronised even as the coupling edges are continuously
-    rewired — reaction–diffusion is robust to an evolving (but well-connected) topology.
+  verdict: Coupled SBML oscillators synchronise and stay synchronised even as the coupling edges are continuously rewired — reaction–diffusion is robust to an evolving (but well-connected) topology.
   verdict_status: passed
-  verdict_detail: 'The same 12 reactors on a ring whose edges are continuously small-world-rewired while
-    the oscillators run (node and edge counts conserved, only the wiring changes). Because rewiring preserves
-    connectivity and degree, the coupling stays effective: the oscillators reach and hold synchrony (across-node
-    spread → 0) despite the topology never standing still — the companion to the growing-network study.'
+  verdict_detail: 'The same 12 reactors on a ring whose edges are continuously small-world-rewired while the oscillators run (node and edge counts conserved, only the wiring changes). Because rewiring preserves connectivity and degree, the coupling stays effective: the oscillators reach and hold synchrony (across-node spread → 0) despite the topology never standing still — the companion to the growing-network study.'
 followup_proposals:
 - id: stochastic-reactors
   title: Stochastic (Gillespie) reactors at the nodes
   status: proposed
-  motivation: The deterministic Repressilator can relax toward a limit cycle; stochastic kinetics sustain
-    noisier oscillations and stress-test whether coupling still synchronises.
-  hypothesized_mechanism: Use COPASI's stochastic (SSA) time-course per node instead of the deterministic
-    integrator.
+  motivation: The deterministic Repressilator can relax toward a limit cycle; stochastic kinetics sustain noisier oscillations and stress-test whether coupling still synchronises.
+  hypothesized_mechanism: Use COPASI's stochastic (SSA) time-course per node instead of the deterministic integrator.
+runs:
+- name: viva_dynamic_networks.composites.family_c.rewiring_repressilator_network__1796963543__4dfc23
+  status: completed
+  timestamp: 1796963545.563881
+  emitter:
+    kind: unknown
+  env_id: fa5bac74fd0d1086
+  params: '{"D": 0.25, "p": 0.6, "n": 12.0, "seed": 1.0}'
+  computed_outcomes:
+    rewires-and-synchronises:
+      evaluated_by: agent
+      reason: "non-run-data kind: 'flat'"
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2026-12-11T04:32:25.662694+00:00'
+      inputs_hash: f5063ba81b0b75e5
+      store: resolved
+  provenance:
+    params:
+      D:
+        value: 0.25
+        source: override
+      n:
+        value: 12.0
+        source: override
+      p:
+        value: 0.6
+        source: override
+      seed:
+        value: 1.0
+        source: override
+    params_captured_at: '2026-12-10'
+    params_source: dashboard-runner
+simulation_set:
+- name: baseline-baseline
+  kind: single
+  base_model: viva_dynamic_networks.composites.family_c.rewiring_repressilator_network
+  is_baseline: true
+  status: ran
+  params:
+    D: 0.25
+    p: 0.6
+    n: 12.0
+    seed: 1.0
+pipeline_gate:
+  gate_evaluator:
+    result: blocked
+    blocked_by:
+    - rewires-and-synchronises
+    evaluated_by: code
+    diverges_from_authored: false

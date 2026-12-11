@@ -5,29 +5,22 @@ created: '2026-10-22'
 status: completed
 investigation: dynamic-networks
 phase: Decide
-question: 'When a continuous SBML oscillator runs at every node and species diffuse along the edges, does
-  the network synchronise?
+question: 'When a continuous SBML oscillator runs at every node and species diffuse along the edges, does the network synchronise?
 
   '
-hypothesis: 'Diffusive coupling of per-node Repressilators pulls their phases together, so the across-node
-  spread of a protein collapses toward zero — synchronisation.
+hypothesis: 'Diffusive coupling of per-node Repressilators pulls their phases together, so the across-node spread of a protein collapses toward zero — synchronisation.
 
   '
-objective: 'Run the repressilator_network_coupled composite (SBML reactors + inter-node transport) and
-  measure across-node synchrony.
+objective: 'Run the repressilator_network_coupled composite (SBML reactors + inter-node transport) and measure across-node synchrony.
 
   '
-description: 'With an SBML Repressilator at each node and protein diffusion along the edges, the coupled
-  oscillators synchronise — across-node concentration spread collapses.
+description: 'With an SBML Repressilator at each node and protein diffusion along the edges, the coupled oscillators synchronise — across-node concentration spread collapses.
 
 
-  Each node runs the Repressilator SBML model integrated by COPASI (reusing viva-copasi); the NetworkTransport
-  process diffuses proteins along edges. Reaction and diffusion are combined by operator splitting each
-  tick. See viz/ for the concentration-on-network animation and the per-node time series.
+  Each node runs the Repressilator SBML model integrated by COPASI (reusing viva-copasi); the NetworkTransport process diffuses proteins along edges. Reaction and diffusion are combined by operator splitting each tick. See viz/ for the concentration-on-network animation and the per-node time series.
 
   '
-claim: With an SBML Repressilator at each node and protein diffusion along the edges, the coupled oscillators
-  synchronise — across-node concentration spread collapses.
+claim: With an SBML Repressilator at each node and protein diffusion along the edges, the coupled oscillators synchronise — across-node concentration spread collapses.
 confidence: Accepted
 parent_studies:
 - study: 02-preferential-attachment
@@ -84,22 +77,12 @@ bibliography:
   - elowitz2000repressilator
 findings:
 - name: repressilator_network_coupled-result
-  summary: With an SBML Repressilator at each node and protein diffusion along the edges, the coupled
-    oscillators synchronise — across-node concentration spread collapses.
-  detail: 'Nine Repressilators, one per ring node, each integrated by COPASI (via viva-copasi) and coupled
-    by protein diffusion along the edges. Starting at different phases, the oscillators entrain: the across-node
-    PX spread collapses from its initial value toward zero while the mean keeps oscillating — reaction–diffusion
-    synchronisation on a network. This is the headline Family-B capability: continuous, multi-species
-    dynamics ON an evolving network with inter-node transport.'
+  summary: With an SBML Repressilator at each node and protein diffusion along the edges, the coupled oscillators synchronise — across-node concentration spread collapses.
+  detail: 'Nine Repressilators, one per ring node, each integrated by COPASI (via viva-copasi) and coupled by protein diffusion along the edges. Starting at different phases, the oscillators entrain: the across-node PX spread collapses from its initial value toward zero while the mean keeps oscillating — reaction–diffusion synchronisation on a network. This is the headline Family-B capability: continuous, multi-species dynamics ON an evolving network with inter-node transport.'
 report:
-  verdict: With an SBML Repressilator at each node and protein diffusion along the edges, the coupled
-    oscillators synchronise — across-node concentration spread collapses.
+  verdict: With an SBML Repressilator at each node and protein diffusion along the edges, the coupled oscillators synchronise — across-node concentration spread collapses.
   verdict_status: passed
-  verdict_detail: 'Nine Repressilators, one per ring node, each integrated by COPASI (via viva-copasi)
-    and coupled by protein diffusion along the edges. Starting at different phases, the oscillators entrain:
-    the across-node PX spread collapses from its initial value toward zero while the mean keeps oscillating
-    — reaction–diffusion synchronisation on a network. This is the headline Family-B capability: continuous,
-    multi-species dynamics ON an evolving network with inter-node transport.'
+  verdict_detail: 'Nine Repressilators, one per ring node, each integrated by COPASI (via viva-copasi) and coupled by protein diffusion along the edges. Starting at different phases, the oscillators entrain: the across-node PX spread collapses from its initial value toward zero while the mean keeps oscillating — reaction–diffusion synchronisation on a network. This is the headline Family-B capability: continuous, multi-species dynamics ON an evolving network with inter-node transport.'
 embed_visualizations:
 - name: Interactive concentration network
   url: /workspace/studies/09-sbml-nodes-coupled/viz/repressilator_network_coupled.html
@@ -110,7 +93,53 @@ followup_proposals:
   title: Quorum-sensing coupling via a dedicated signal molecule
   status: accepted
   seeded_study: 13-quorum-sensing-coupling
-  motivation: This study couples by diffusing all three proteins; real cell–cell coupling uses a specific
-    diffusible signal (e.g. an AHL autoinducer), not the internal proteins.
-  hypothesized_mechanism: Add a signaling species produced and sensed per node, and diffuse ONLY that
-    molecule along the edges (indirect coupling).
+  motivation: This study couples by diffusing all three proteins; real cell–cell coupling uses a specific diffusible signal (e.g. an AHL autoinducer), not the internal proteins.
+  hypothesized_mechanism: Add a signaling species produced and sensed per node, and diffuse ONLY that molecule along the edges (indirect coupling).
+runs:
+- name: viva_dynamic_networks.composites.family_b.repressilator_network_coupled__1796963538__c0172a
+  status: completed
+  timestamp: 1796963540.1357682
+  emitter:
+    kind: unknown
+  env_id: fa5bac74fd0d1086
+  params: '{"D": 0.3, "n": 9.0, "seed": 1.0}'
+  computed_outcomes:
+    coupled-synchronises:
+      evaluated_by: agent
+      reason: "non-run-data kind: 'flat'"
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2026-12-11T04:32:20.233859+00:00'
+      inputs_hash: b74135f3e983c28a
+      store: resolved
+  provenance:
+    params:
+      D:
+        value: 0.3
+        source: override
+      n:
+        value: 9.0
+        source: override
+      seed:
+        value: 1.0
+        source: override
+    params_captured_at: '2026-12-10'
+    params_source: dashboard-runner
+simulation_set:
+- name: baseline-baseline
+  kind: single
+  base_model: viva_dynamic_networks.composites.family_b.repressilator_network_coupled
+  is_baseline: true
+  status: ran
+  params:
+    D: 0.3
+    n: 9.0
+    seed: 1.0
+pipeline_gate:
+  gate_evaluator:
+    result: blocked
+    blocked_by:
+    - coupled-synchronises
+    evaluated_by: code
+    diverges_from_authored: false

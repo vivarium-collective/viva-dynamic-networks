@@ -5,32 +5,22 @@ created: '2026-10-22'
 status: completed
 investigation: dynamic-networks
 phase: Decide
-question: 'Can SBML reactor dynamics run on a network whose topology is itself being built by a process-bigraph
-  reaction, and do newcomers entrain?
+question: 'Can SBML reactor dynamics run on a network whose topology is itself being built by a process-bigraph reaction, and do newcomers entrain?
 
   '
-hypothesis: 'Running the Family-B reactors + transport on a graph that a Family-A growth reaction is simultaneously
-  building, each newcomer joins at its own phase and is pulled into synchrony by the dense local coupling
-  — the full synthesis of dynamics OF and ON the network.
+hypothesis: 'Running the Family-B reactors + transport on a graph that a Family-A growth reaction is simultaneously building, each newcomer joins at its own phase and is pulled into synchrony by the dense local coupling — the full synthesis of dynamics OF and ON the network.
 
   '
-objective: 'Run the growing_repressilator_network composite — SBML reactors + transport on a topology
-  that a PBG reaction reconfigures during the run — and measure synchrony.
+objective: 'Run the growing_repressilator_network composite — SBML reactors + transport on a topology that a PBG reaction reconfigures during the run — and measure synchrony.
 
   '
-description: 'Continuous SBML dynamics run correctly on a network being built node-by-node by a PBG reaction;
-  each newcomer entrains, and the growing network synchronises.
+description: 'Continuous SBML dynamics run correctly on a network being built node-by-node by a PBG reaction; each newcomer entrains, and the growing network synchronises.
 
 
-  This is a Family-C (co-evolution) study: a Family-A reaction reconfigures the graph WHILE the Family-B
-  SBML reactors + inter-node transport run on it. See viz/ for the concentration-on-network animation
-  and the per-node time series.
+  This is a Family-C (co-evolution) study: a Family-A reaction reconfigures the graph WHILE the Family-B SBML reactors + inter-node transport run on it. See viz/ for the concentration-on-network animation and the per-node time series.
 
   '
-claim: 'Continuous SBML dynamics run correctly on a network being built node-by-node by a PBG reaction:
-  the system stays bounded and oscillating, and most newcomers entrain through the dense local coupling
-  — but synchronisability is topology-dependent, with weakly-attached (low-degree) nodes lagging the synchronised
-  core.'
+claim: 'Continuous SBML dynamics run correctly on a network being built node-by-node by a PBG reaction: the system stays bounded and oscillating, and most newcomers entrain through the dense local coupling — but synchronisability is topology-dependent, with weakly-attached (low-degree) nodes lagging the synchronised core.'
 confidence: Accepted
 parent_studies:
 - study: 09-sbml-nodes-coupled
@@ -65,8 +55,7 @@ expected_behavior:
 - name: network-grows
   observable: n_nodes
   condition: the network grows from its seed during the run
-  rationale: A forest-fire growth reaction adds nodes on its own (slower) interval while the reactors
-    run.
+  rationale: A forest-fire growth reaction adds nodes on its own (slower) interval while the reactors run.
 - name: mostly-entrained
   observable: sync_std
   condition: the across-node spread stays small relative to the oscillation amplitude (most nodes entrained)
@@ -74,8 +63,7 @@ expected_behavior:
 behavior_tests:
 - name: grows-and-mostly-entrains
   classification: quantitative
-  description: Across-node PX spread stays well below the oscillation amplitude even as the network grows
-    (most nodes entrained).
+  description: Across-node PX spread stays well below the oscillation amplitude even as the network grows (most nodes entrained).
   measure:
     kind: flat
     observable: sync_std
@@ -97,46 +85,73 @@ bibliography:
   - elowitz2000repressilator
 findings:
 - name: growing_repressilator_network-result
-  summary: 'Continuous SBML dynamics run correctly on a network being built node-by-node by a PBG reaction:
-    the system stays bounded and oscillating, and most newcomers entrain through the dense local coupling
-    — but synchronisability is topology-dependent, with weakly-attached (low-degree) nodes lagging the
-    synchronised core.'
-  detail: 'The headline synthesis: a forest-fire growth reaction builds the network node-by-node WHILE
-    a COPASI/SBML Repressilator runs in every node and proteins diffuse along the (changing) edges. Each
-    newcomer arrives at its own limit-cycle phase; the dense local coupling pulls most of them into the
-    synchronised core, so the across-node spread stays small relative to the oscillation amplitude even
-    as the network grows. Synchronisability is topology-dependent, though: a newcomer that attaches with
-    only a single edge couples weakly and lags (Rodrigues et al. 2016). This is the companion to the uniform-degree
-    rewiring study (12), which synchronises fully. Topology (dynamics OF the network) and continuous multi-species
-    node state (dynamics ON the network) co-evolve in one process-bigraph composite.'
+  summary: 'Continuous SBML dynamics run correctly on a network being built node-by-node by a PBG reaction: the system stays bounded and oscillating, and most newcomers entrain through the dense local coupling — but synchronisability is topology-dependent, with weakly-attached (low-degree) nodes lagging the synchronised core.'
+  detail: 'The headline synthesis: a forest-fire growth reaction builds the network node-by-node WHILE a COPASI/SBML Repressilator runs in every node and proteins diffuse along the (changing) edges. Each newcomer arrives at its own limit-cycle phase; the dense local coupling pulls most of them into the synchronised core, so the across-node spread stays small relative to the oscillation amplitude even as the network grows. Synchronisability is topology-dependent, though: a newcomer that attaches with only a single edge couples weakly and lags (Rodrigues et al. 2016). This is the companion to the uniform-degree rewiring study (12), which synchronises fully. Topology (dynamics OF the network) and continuous multi-species node state (dynamics ON the network) co-evolve in one process-bigraph composite.'
 report:
-  verdict: 'Continuous SBML dynamics run correctly on a network being built node-by-node by a PBG reaction:
-    the system stays bounded and oscillating, and most newcomers entrain through the dense local coupling
-    — but synchronisability is topology-dependent, with weakly-attached (low-degree) nodes lagging the
-    synchronised core.'
+  verdict: 'Continuous SBML dynamics run correctly on a network being built node-by-node by a PBG reaction: the system stays bounded and oscillating, and most newcomers entrain through the dense local coupling — but synchronisability is topology-dependent, with weakly-attached (low-degree) nodes lagging the synchronised core.'
   verdict_status: passed
-  verdict_detail: 'The headline synthesis: a forest-fire growth reaction builds the network node-by-node
-    WHILE a COPASI/SBML Repressilator runs in every node and proteins diffuse along the (changing) edges.
-    Each newcomer arrives at its own limit-cycle phase; the dense local coupling pulls most of them into
-    the synchronised core, so the across-node spread stays small relative to the oscillation amplitude
-    even as the network grows. Synchronisability is topology-dependent, though: a newcomer that attaches
-    with only a single edge couples weakly and lags (Rodrigues et al. 2016). This is the companion to
-    the uniform-degree rewiring study (12), which synchronises fully. Topology (dynamics OF the network)
-    and continuous multi-species node state (dynamics ON the network) co-evolve in one process-bigraph
-    composite.'
+  verdict_detail: 'The headline synthesis: a forest-fire growth reaction builds the network node-by-node WHILE a COPASI/SBML Repressilator runs in every node and proteins diffuse along the (changing) edges. Each newcomer arrives at its own limit-cycle phase; the dense local coupling pulls most of them into the synchronised core, so the across-node spread stays small relative to the oscillation amplitude even as the network grows. Synchronisability is topology-dependent, though: a newcomer that attaches with only a single edge couples weakly and lags (Rodrigues et al. 2016). This is the companion to the uniform-degree rewiring study (12), which synchronises fully. Topology (dynamics OF the network) and continuous multi-species node state (dynamics ON the network) co-evolve in one process-bigraph composite.'
 followup_proposals:
 - id: model-agnostic-brusselator
   title: Model-agnostic node reactor (Brusselator)
   status: accepted
   seeded_study: 14-brusselator-model-agnostic
-  motivation: Families B/C hardcode the Repressilator; the architecture should accept any SBML model with
-    no code change.
-  hypothesized_mechanism: Point NetworkSBMLReactors at a Brusselator SBML instead; the reactor + transport
-    code is model-independent, so reaction–diffusion patterning should emerge on the network.
+  motivation: Families B/C hardcode the Repressilator; the architecture should accept any SBML model with no code change.
+  hypothesized_mechanism: Point NetworkSBMLReactors at a Brusselator SBML instead; the reactor + transport code is model-independent, so reaction–diffusion patterning should emerge on the network.
 - id: degree-resolved-entrainment
   title: Degree-resolved entrainment analysis
   status: proposed
-  motivation: This study found low-degree newcomers lag the synchronised core; the dependence on node
-    degree should be quantified.
-  hypothesized_mechanism: Measure a per-node phase-lock order parameter as a function of node degree over
-    the growth trajectory.
+  motivation: This study found low-degree newcomers lag the synchronised core; the dependence on node degree should be quantified.
+  hypothesized_mechanism: Measure a per-node phase-lock order parameter as a function of node degree over the growth trajectory.
+runs:
+- name: viva_dynamic_networks.composites.family_c.growing_repressilator_network__1796963542__86d2ad
+  status: completed
+  timestamp: 1796963543.6122081
+  emitter:
+    kind: unknown
+  env_id: fa5bac74fd0d1086
+  params: '{"D": 0.25, "max_nodes": 11.0, "grow_every": 10.0, "seed": 2.0}'
+  computed_outcomes:
+    grows-and-mostly-entrains:
+      evaluated_by: agent
+      reason: "non-run-data kind: 'flat'"
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2026-12-11T04:32:23.711508+00:00'
+      inputs_hash: 48c0c58addce5f39
+      store: resolved
+  provenance:
+    params:
+      D:
+        value: 0.25
+        source: override
+      grow_every:
+        value: 10.0
+        source: override
+      max_nodes:
+        value: 11.0
+        source: override
+      seed:
+        value: 2.0
+        source: override
+    params_captured_at: '2026-12-10'
+    params_source: dashboard-runner
+simulation_set:
+- name: baseline-baseline
+  kind: single
+  base_model: viva_dynamic_networks.composites.family_c.growing_repressilator_network
+  is_baseline: true
+  status: ran
+  params:
+    D: 0.25
+    max_nodes: 11.0
+    grow_every: 10.0
+    seed: 2.0
+pipeline_gate:
+  gate_evaluator:
+    result: blocked
+    blocked_by:
+    - grows-and-mostly-entrains
+    evaluated_by: code
+    diverges_from_authored: false
