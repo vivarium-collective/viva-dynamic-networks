@@ -66,8 +66,8 @@ if _env and Path(_env).is_dir():
     REPO = Path(_env)
 if REPO is None:
     REPO = _find_repo_root(Path.cwd().resolve())
-if REPO is None and Path('/Users/eranagmon/code/viva-dynamic-networks--refresh').is_dir():
-    REPO = Path('/Users/eranagmon/code/viva-dynamic-networks--refresh')
+if REPO is None and Path('/home/runner/work/viva-dynamic-networks/viva-dynamic-networks').is_dir():
+    REPO = Path('/home/runner/work/viva-dynamic-networks/viva-dynamic-networks')
 if REPO is None:
     REPO = Path.cwd()
 sys.path.insert(0, str(REPO))
@@ -258,7 +258,7 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `baseline` | `viva_dynamic_networks.composites.family_a.erdos_renyi` | 5 | p=0.08, max_nodes=60.0, seed=7.0 |
+# | `baseline` | `viva_dynamic_networks.composites.family_a.erdos_renyi` | 0 | p=0.08, max_nodes=60.0, seed=7.0 |
 
 # ### The model & its parameters
 #
@@ -286,8 +286,10 @@ STUDY_DIR = REPO / 'workspace/studies' / STUDY
 STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
-# Reproduce the recorded run(s). STEPS = composite steps.
-STEPS_baseline = 5
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_baseline = 100
 INTERVAL_baseline = 1.0
 
 if RERUN:
@@ -349,7 +351,7 @@ _save_viz('01-erdos-renyi-random-growth', 'network-evolution_animation', _render
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `baseline` | `viva_dynamic_networks.composites.family_a.preferential_attachment` | 5 | m=2.0, max_nodes=60.0, seed=7.0 |
+# | `baseline` | `viva_dynamic_networks.composites.family_a.preferential_attachment` | 0 | m=2.0, max_nodes=60.0, seed=7.0 |
 
 # ### The model & its parameters
 #
@@ -377,8 +379,10 @@ STUDY_DIR = REPO / 'workspace/studies' / STUDY
 STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
-# Reproduce the recorded run(s). STEPS = composite steps.
-STEPS_baseline = 5
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_baseline = 100
 INTERVAL_baseline = 1.0
 
 if RERUN:
@@ -432,7 +436,7 @@ _save_viz('02-preferential-attachment', 'network-evolution_animation', _render_o
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `baseline` | `viva_dynamic_networks.composites.family_a.small_world_rewire` | 5 | p=0.14, n=28.0, k=4.0, seed=7.0 |
+# | `baseline` | `viva_dynamic_networks.composites.family_a.small_world_rewire` | 0 | p=0.14, n=28.0, k=4.0, seed=7.0 |
 
 # ### The model & its parameters
 #
@@ -461,8 +465,10 @@ STUDY_DIR = REPO / 'workspace/studies' / STUDY
 STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
-# Reproduce the recorded run(s). STEPS = composite steps.
-STEPS_baseline = 5
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_baseline = 100
 INTERVAL_baseline = 1.0
 
 if RERUN:
@@ -516,7 +522,7 @@ _save_viz('03-small-world-rewiring', 'network-evolution_animation', _render_one(
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `baseline` | `viva_dynamic_networks.composites.family_a.fitness_attachment` | 5 | m=2.0, max_nodes=60.0, seed=7.0 |
+# | `baseline` | `viva_dynamic_networks.composites.family_a.fitness_attachment` | 0 | m=2.0, max_nodes=60.0, seed=7.0 |
 
 # ### The model & its parameters
 #
@@ -544,8 +550,10 @@ STUDY_DIR = REPO / 'workspace/studies' / STUDY
 STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
-# Reproduce the recorded run(s). STEPS = composite steps.
-STEPS_baseline = 5
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_baseline = 100
 INTERVAL_baseline = 1.0
 
 if RERUN:
@@ -599,7 +607,7 @@ _save_viz('04-fitness-condensation', 'network-evolution_animation', _render_one(
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `baseline` | `viva_dynamic_networks.composites.family_a.duplication_divergence` | 5 | q=0.55, p=0.1, max_nodes=60.0, seed=7.0 |
+# | `baseline` | `viva_dynamic_networks.composites.family_a.duplication_divergence` | 0 | q=0.55, p=0.1, max_nodes=60.0, seed=7.0 |
 
 # ### The model & its parameters
 #
@@ -628,8 +636,10 @@ STUDY_DIR = REPO / 'workspace/studies' / STUDY
 STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
-# Reproduce the recorded run(s). STEPS = composite steps.
-STEPS_baseline = 5
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_baseline = 100
 INTERVAL_baseline = 1.0
 
 if RERUN:
@@ -683,7 +693,7 @@ _save_viz('05-duplication-divergence', 'network-evolution_animation', _render_on
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `baseline` | `viva_dynamic_networks.composites.family_a.forest_fire` | 5 | p_forward=0.4, max_nodes=60.0, max_links=12.0, seed=7.0 |
+# | `baseline` | `viva_dynamic_networks.composites.family_a.forest_fire` | 0 | p_forward=0.4, max_nodes=60.0, max_links=12.0, seed=7.0 |
 
 # ### The model & its parameters
 #
@@ -712,8 +722,10 @@ STUDY_DIR = REPO / 'workspace/studies' / STUDY
 STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
-# Reproduce the recorded run(s). STEPS = composite steps.
-STEPS_baseline = 5
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_baseline = 100
 INTERVAL_baseline = 1.0
 
 if RERUN:
@@ -767,7 +779,7 @@ _save_viz('06-forest-fire-densification', 'network-evolution_animation', _render
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `baseline` | `viva_dynamic_networks.composites.family_a.adaptive_rewire` | 5 | w=0.65, n=44.0, k=4.0, seed=7.0 |
+# | `baseline` | `viva_dynamic_networks.composites.family_a.adaptive_rewire` | 0 | w=0.65, n=44.0, k=4.0, seed=7.0 |
 
 # ### The model & its parameters
 #
@@ -796,8 +808,10 @@ STUDY_DIR = REPO / 'workspace/studies' / STUDY
 STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
-# Reproduce the recorded run(s). STEPS = composite steps.
-STEPS_baseline = 5
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_baseline = 100
 INTERVAL_baseline = 1.0
 
 if RERUN:
@@ -851,7 +865,7 @@ _save_viz('07-adaptive-coevolution', 'network-evolution_animation', _render_one(
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `baseline` | `viva_dynamic_networks.composites.family_a.activity_driven` | 5 | m=1.0, n=44.0, seed=7.0 |
+# | `baseline` | `viva_dynamic_networks.composites.family_a.activity_driven` | 0 | m=1.0, n=44.0, seed=7.0 |
 
 # ### The model & its parameters
 #
@@ -879,8 +893,10 @@ STUDY_DIR = REPO / 'workspace/studies' / STUDY
 STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
-# Reproduce the recorded run(s). STEPS = composite steps.
-STEPS_baseline = 5
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_baseline = 100
 INTERVAL_baseline = 1.0
 
 if RERUN:
@@ -934,7 +950,7 @@ _save_viz('08-activity-driven-temporal', 'network-evolution_animation', _render_
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `baseline` | `viva_dynamic_networks.composites.family_b.repressilator_network_coupled` | 5 | D=0.3, n=9.0, seed=1.0 |
+# | `baseline` | `viva_dynamic_networks.composites.family_b.repressilator_network_coupled` | 0 | D=0.3, n=9.0, seed=1.0 |
 
 # ### The model & its parameters
 #
@@ -962,8 +978,10 @@ STUDY_DIR = REPO / 'workspace/studies' / STUDY
 STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
-# Reproduce the recorded run(s). STEPS = composite steps.
-STEPS_baseline = 5
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_baseline = 100
 INTERVAL_baseline = 1.0
 
 if RERUN:
@@ -1016,7 +1034,7 @@ _save_viz('09-sbml-nodes-coupled', 'concentration_animation', _render_one('gif:r
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `baseline` | `viva_dynamic_networks.composites.family_b.repressilator_network_uncoupled` | 5 | n=9.0, seed=1.0 |
+# | `baseline` | `viva_dynamic_networks.composites.family_b.repressilator_network_uncoupled` | 0 | n=9.0, seed=1.0 |
 
 # ### The model & its parameters
 #
@@ -1043,8 +1061,10 @@ STUDY_DIR = REPO / 'workspace/studies' / STUDY
 STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
-# Reproduce the recorded run(s). STEPS = composite steps.
-STEPS_baseline = 5
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_baseline = 100
 INTERVAL_baseline = 1.0
 
 if RERUN:
@@ -1097,7 +1117,7 @@ _save_viz('10-sbml-nodes-uncoupled', 'concentration_animation', _render_one('gif
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `baseline` | `viva_dynamic_networks.composites.family_c.growing_repressilator_network` | 5 | D=0.25, max_nodes=11.0, grow_every=10.0, seed=2.0 |
+# | `baseline` | `viva_dynamic_networks.composites.family_c.growing_repressilator_network` | 0 | D=0.25, max_nodes=11.0, grow_every=10.0, seed=2.0 |
 
 # ### The model & its parameters
 #
@@ -1126,8 +1146,10 @@ STUDY_DIR = REPO / 'workspace/studies' / STUDY
 STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
-# Reproduce the recorded run(s). STEPS = composite steps.
-STEPS_baseline = 5
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_baseline = 100
 INTERVAL_baseline = 1.0
 
 if RERUN:
@@ -1180,7 +1202,7 @@ _save_viz('11-coevolving-growing-network', 'concentration_animation', _render_on
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `baseline` | `viva_dynamic_networks.composites.family_c.rewiring_repressilator_network` | 5 | D=0.25, p=0.6, n=12.0, seed=1.0 |
+# | `baseline` | `viva_dynamic_networks.composites.family_c.rewiring_repressilator_network` | 0 | D=0.25, p=0.6, n=12.0, seed=1.0 |
 
 # ### The model & its parameters
 #
@@ -1209,8 +1231,10 @@ STUDY_DIR = REPO / 'workspace/studies' / STUDY
 STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
-# Reproduce the recorded run(s). STEPS = composite steps.
-STEPS_baseline = 5
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_baseline = 100
 INTERVAL_baseline = 1.0
 
 if RERUN:
@@ -1261,7 +1285,7 @@ _save_viz('12-coevolving-rewiring-network', 'concentration_animation', _render_o
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `starting-point` | `viva_dynamic_networks.composites.family_b.repressilator_network_coupled` | 5 | D=0.3, n=9.0, seed=1.0 |
+# | `starting-point` | `viva_dynamic_networks.composites.family_b.repressilator_network_coupled` | 0 | D=0.3, n=9.0, seed=1.0 |
 
 # ### The model & its parameters
 #
@@ -1289,8 +1313,10 @@ STUDY_DIR = REPO / 'workspace/studies' / STUDY
 STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
-# Reproduce the recorded run(s). STEPS = composite steps.
-STEPS_starting_point = 5
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_starting_point = 100
 INTERVAL_starting_point = 1.0
 
 if RERUN:
@@ -1319,7 +1345,7 @@ else:
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `starting-point` | `viva_dynamic_networks.composites.family_c.growing_repressilator_network` | 5 | D=0.25, max_nodes=11.0, seed=2.0 |
+# | `starting-point` | `viva_dynamic_networks.composites.family_c.growing_repressilator_network` | 0 | D=0.25, max_nodes=11.0, seed=2.0 |
 
 # ### The model & its parameters
 #
@@ -1348,8 +1374,10 @@ STUDY_DIR = REPO / 'workspace/studies' / STUDY
 STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
-# Reproduce the recorded run(s). STEPS = composite steps.
-STEPS_starting_point = 5
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_starting_point = 100
 INTERVAL_starting_point = 1.0
 
 if RERUN:
@@ -1378,7 +1406,7 @@ else:
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `starting-point` | `viva_dynamic_networks.composites.family_a.adaptive_rewire` | 5 | w=0.65, n=40.0, seed=0.0 |
+# | `starting-point` | `viva_dynamic_networks.composites.family_a.adaptive_rewire` | 0 | w=0.65, n=40.0, seed=0.0 |
 
 # ### The model & its parameters
 #
@@ -1407,8 +1435,10 @@ STUDY_DIR = REPO / 'workspace/studies' / STUDY
 STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
-# Reproduce the recorded run(s). STEPS = composite steps.
-STEPS_starting_point = 5
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_starting_point = 100
 INTERVAL_starting_point = 1.0
 
 if RERUN:
