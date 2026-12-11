@@ -6,20 +6,16 @@ status: planned
 investigation: dynamic-networks
 phase: Design
 confidence: Planned
-question: 'When the continuous node state (an SBML readout) itself drives the rewiring, does a self-organised
-  modular topology emerge?
+question: 'When the continuous node state (an SBML readout) itself drives the rewiring, does a self-organised modular topology emerge?
 
   '
-hypothesis: 'Letting each node rewire toward neighbours with a similar SBML observable (e.g. oscillator
-  phase) closes the state→topology feedback and self-organises the network into phase-coherent modules.
+hypothesis: 'Letting each node rewire toward neighbours with a similar SBML observable (e.g. oscillator phase) closes the state→topology feedback and self-organises the network into phase-coherent modules.
 
   '
-objective: 'Couple an SBML-observable-driven rewiring rule to the Family-B reactors, so topology and continuous
-  state co-adapt (the continuous generalisation of study 07).
+objective: 'Couple an SBML-observable-driven rewiring rule to the Family-B reactors, so topology and continuous state co-adapt (the continuous generalisation of study 07).
 
   '
-description: 'Proposed follow-up seeded from study 07. The continuous-state analogue of adaptive coevolution:
-  the richest point in the OF↔ON feedback loop.
+description: 'Proposed follow-up seeded from study 07. The continuous-state analogue of adaptive coevolution: the richest point in the OF↔ON feedback loop.
 
 
   (Baseline points at the composite this proposal would EXTEND; the new mechanism is not yet built.)
@@ -36,8 +32,7 @@ expected_behavior:
 - name: state-driven-modules
   observable: clustering
   condition: phase-coherent modules emerge from state-driven rewiring
-  rationale: Adaptive rewiring toward like-state neighbours is known to fragment networks into assortative
-    communities (Gross & Blasius).
+  rationale: Adaptive rewiring toward like-state neighbours is known to fragment networks into assortative communities (Gross & Blasius).
 baseline:
 - name: starting-point
   composite: viva_dynamic_networks.composites.family_a.adaptive_rewire
@@ -54,3 +49,48 @@ report:
   verdict: ''
   verdict_status: planning
   verdict_detail: Proposed follow-up — not yet built or run. Seeded from 07-adaptive-coevolution (sbml-on-adaptive).
+runs:
+- name: viva_dynamic_networks.composites.family_a.adaptive_rewire__1796963549__56744d
+  status: completed
+  timestamp: 1796963550.269717
+  emitter:
+    kind: unknown
+  env_id: fa5bac74fd0d1086
+  variant: starting-point
+  params: '{"w": 0.65, "n": 40.0, "seed": 0.0}'
+  computed_outcomes:
+    _grader:
+      version: 3-freshness
+      graded_at: '2026-12-11T04:32:30.348332+00:00'
+      inputs_hash: 5dd4d79bbd907d01
+      store: resolved
+  provenance:
+    params:
+      n:
+        value: 40.0
+        source: override
+      seed:
+        value: 0.0
+        source: override
+      w:
+        value: 0.65
+        source: override
+    params_captured_at: '2026-12-10'
+    params_source: dashboard-runner
+simulation_set:
+- name: starting-point-baseline
+  kind: single
+  base_model: viva_dynamic_networks.composites.family_a.adaptive_rewire
+  is_baseline: true
+  status: ran
+  params:
+    w: 0.65
+    n: 40.0
+    seed: 0.0
+pipeline_gate:
+  gate_evaluator:
+    result: blocked
+    blocked_by:
+    - state-driven-modules
+    evaluated_by: code
+    diverges_from_authored: false
